@@ -34,7 +34,7 @@ npm run dev
 
 ## Live Demo
 
-resume-builder-2135onvux-bhumika-beniwal.vercel.app
+https://resume-builder-2135onvux-bhumika-beniwal.vercel.app
 
 ## Screenshots
 
