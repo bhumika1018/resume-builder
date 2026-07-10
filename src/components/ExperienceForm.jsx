@@ -1,9 +1,27 @@
-function ExperienceForm({ experience, setExperience }) {
-  const handleChange = (e) => {
-    setExperience({
-      ...experience,
-      [e.target.name]: e.target.value,
-    });
+function ExperienceForm({ experiences, setExperiences }) {
+
+  const handleChange = (index, e) => {
+    const updated = [...experiences];
+    updated[index][e.target.name] = e.target.value;
+    setExperiences(updated);
+  };
+
+  const addExperience = () => {
+    setExperiences([
+      ...experiences,
+      {
+        company: "",
+        role: "",
+        duration: "",
+        description: "",
+      },
+    ]);
+  };
+
+  const removeExperience = (index) => {
+    const updated = [...experiences];
+    updated.splice(index, 1);
+    setExperiences(updated);
   };
 
   return (
@@ -12,45 +30,64 @@ function ExperienceForm({ experience, setExperience }) {
         Experience
       </h2>
 
-      <div className="space-y-4">
+      {experiences.map((experience, index) => (
+        <div
+          key={index}
+          className="border rounded-lg p-4 mb-5"
+        >
+          <input
+            type="text"
+            name="company"
+            placeholder="Company Name"
+            value={experience.company}
+            onChange={(e) => handleChange(index, e)}
+            className="w-full border p-3 rounded-lg mb-3"
+          />
 
-        <input
-          type="text"
-          name="company"
-          placeholder="Company Name"
-          value={experience.company}
-          onChange={handleChange}
-          className="w-full border p-3 rounded-lg"
-        />
+          <input
+            type="text"
+            name="role"
+            placeholder="Job Role"
+            value={experience.role}
+            onChange={(e) => handleChange(index, e)}
+            className="w-full border p-3 rounded-lg mb-3"
+          />
 
-        <input
-          type="text"
-          name="role"
-          placeholder="Job Role"
-          value={experience.role}
-          onChange={handleChange}
-          className="w-full border p-3 rounded-lg"
-        />
+          <input
+            type="text"
+            name="duration"
+            placeholder="Duration"
+            value={experience.duration}
+            onChange={(e) => handleChange(index, e)}
+            className="w-full border p-3 rounded-lg mb-3"
+          />
 
-        <input
-          type="text"
-          name="duration"
-          placeholder="Duration (e.g. Jan 2025 - Present)"
-          value={experience.duration}
-          onChange={handleChange}
-          className="w-full border p-3 rounded-lg"
-        />
+          <textarea
+            rows="4"
+            name="description"
+            placeholder="Describe your work..."
+            value={experience.description}
+            onChange={(e) => handleChange(index, e)}
+            className="w-full border p-3 rounded-lg"
+          />
 
-        <textarea
-          name="description"
-          rows="4"
-          placeholder="Describe your work..."
-          value={experience.description}
-          onChange={handleChange}
-          className="w-full border p-3 rounded-lg"
-        />
+          {experiences.length > 1 && (
+            <button
+              onClick={() => removeExperience(index)}
+              className="mt-3 bg-red-500 text-white px-4 py-2 rounded"
+            >
+              Remove Experience
+            </button>
+          )}
+        </div>
+      ))}
 
-      </div>
+      <button
+        onClick={addExperience}
+        className="bg-blue-600 text-white px-5 py-2 rounded-lg"
+      >
+        + Add Experience
+      </button>
     </div>
   );
 }

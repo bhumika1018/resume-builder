@@ -27,19 +27,30 @@ function DownloadButton() {
 
       const imgWidth = pageWidth;
       const imgHeight = (canvas.height * imgWidth) / canvas.width;
+let heightLeft = imgHeight;
+let position = 0;
 
-      let heightLeft = imgHeight;
-      let position = 0;
+// First page
+pdf.addImage(imgData, "PNG", 0, 0, imgWidth, imgHeight);
+heightLeft -= pageHeight;
 
-      pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
-      heightLeft -= pageHeight;
+// Remaining pages
+while (heightLeft > 0) {
+  position = -(imgHeight - heightLeft);
 
-      while (heightLeft > 0) {
-        position = heightLeft - imgHeight;
-        pdf.addPage();
-        pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
-        heightLeft -= pageHeight;
-      }
+  pdf.addPage();
+
+  pdf.addImage(
+    imgData,
+    "PNG",
+    0,
+    position,
+    imgWidth,
+    imgHeight
+  );
+
+  heightLeft -= pageHeight;
+}
 
       pdf.save("Resume.pdf");
     } catch (error) {

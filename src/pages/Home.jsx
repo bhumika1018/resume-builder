@@ -33,21 +33,29 @@ function Home() {
     return localStorage.getItem("skills") || "";
   });
 
-  const [project, setProject] = useState(() => {
-   return JSON.parse(localStorage.getItem("project")) || {
-    title: "",
-    tech: "",
-    description: "",
-   };
-  });
+  const [projects, setProjects] = useState(() => {
+  return (
+    JSON.parse(localStorage.getItem("projects")) || [
+      {
+        title: "",
+        tech: "",
+        description: "",
+      },
+    ]
+  );
+});
 
- const [experience, setExperience] = useState(() => {
-  return JSON.parse(localStorage.getItem("experience")) || {
-    company: "",
-    role: "",
-    duration: "",
-    description: "",
-  };
+ const [experiences, setExperiences] = useState(() => {
+  return (
+    JSON.parse(localStorage.getItem("experiences")) || [
+      {
+        company: "",
+        role: "",
+        duration: "",
+        description: "",
+      },
+    ]
+  );
 });
 useEffect(() => {
   localStorage.setItem("personal", JSON.stringify(personal));
@@ -62,12 +70,24 @@ useEffect(() => {
 }, [skills]);
 
 useEffect(() => {
-  localStorage.setItem("project", JSON.stringify(project));
-}, [project]);
+  localStorage.setItem("projects", JSON.stringify(projects));
+}, [projects]);
 
 useEffect(() => {
-  localStorage.setItem("experience", JSON.stringify(experience));
-}, [experience]);
+  localStorage.setItem("experiences", JSON.stringify(experiences));
+}, [experiences]);
+
+const clearResume = () => {
+  if (window.confirm("Are you sure you want to clear all resume data?")) {
+    localStorage.removeItem("personal");
+    localStorage.removeItem("education");
+    localStorage.removeItem("skills");
+    localStorage.removeItem("projects");
+    localStorage.removeItem("experiences");
+
+    window.location.reload();
+  }
+};
 
   return (
     <div className="min-h-screen bg-slate-100">
@@ -95,13 +115,13 @@ useEffect(() => {
             />
 
             <ProjectsForm
-              project={project}
-              setProject={setProject}
+              projects={projects}
+              setProjects={setProjects}
             />
 
             <ExperienceForm
-              experience={experience}
-              setExperience={setExperience}
+              experiences={experiences}
+              setExperiences={setExperiences}
             />
 
           </div>
@@ -109,16 +129,23 @@ useEffect(() => {
           {/* Right Side */}
           <div>
 
-            <div className="mb-4 flex justify-end">
-              <DownloadButton />
-            </div>
+            <div className="mb-4 flex justify-end gap-3">
+  <button
+    onClick={clearResume}
+    className="bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700"
+  >
+    Clear Resume
+  </button>
+
+  <DownloadButton />
+</div>
 
             <ResumePreview
               personal={personal}
               education={education}
               skills={skills}
-              project={project}
-              experience={experience}
+              projects={projects}
+              experiences={experiences}
             />
 
           </div>

@@ -27,7 +27,7 @@ function ProfilePhoto({ photo, setPhoto }) {
         <img
           src={photo}
           alt="Profile"
-          className="w-32 h-32 rounded-full object-cover mt-4 border"
+          className="w-20 h-20 rounded-full object-cover mt-4 border"
         />
       )}
     </div>
